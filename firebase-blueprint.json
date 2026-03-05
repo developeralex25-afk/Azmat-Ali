@@ -1,0 +1,78 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Student profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string" },
+        "fatherName": { "type": "string" },
+        "enrolmentNumber": { "type": "string" },
+        "rollNumber": { "type": "string" },
+        "course": { "type": "string" },
+        "department": { "type": "string" },
+        "passingYear": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "profilePhoto": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "admin"] }
+      },
+      "required": ["uid", "name", "enrolmentNumber", "email"]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "Certificate application details",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "certificateType": { "type": "string", "enum": ["MC", "CC"] },
+        "submissionDate": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["Submitted", "Under Review", "Approved", "Rejected", "Ready for Download"] },
+        "remarks": { "type": "string" },
+        "reasonForMigration": { "type": "string" },
+        "documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": { "type": "string" },
+              "url": { "type": "string" }
+            }
+          }
+        }
+      },
+      "required": ["studentId", "certificateType", "status", "submissionDate"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Issued certificate details",
+      "type": "object",
+      "properties": {
+        "applicationId": { "type": "string" },
+        "studentId": { "type": "string" },
+        "certificateType": { "type": "string" },
+        "issueDate": { "type": "string", "format": "date-time" },
+        "certificateId": { "type": "string" },
+        "pdfUrl": { "type": "string" },
+        "qrCode": { "type": "string" }
+      },
+      "required": ["studentId", "certificateType", "issueDate", "certificateId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "Student",
+      "description": "User profiles (students and admins)"
+    },
+    "/applications/{applicationId}": {
+      "schema": "Application",
+      "description": "Certificate applications"
+    },
+    "/certificates/{certificateId}": {
+      "schema": "Certificate",
+      "description": "Issued certificates"
+    }
+  }
+}
